@@ -9,7 +9,15 @@ import { Maximize2, Minimize2, Move } from 'lucide-react'
 type Focus = 'overview' | 'cardiovascular' | 'respiratory'
 type Props = { focus: Focus; heartRate: number; respiratoryRate: number; tidalVolume: number; strokeVolume?: number; systolic?: number; diastolic?: number }
 
-function AnimatedOrgans({ focus, heartRate, respiratoryRate, tidalVolume, strokeVolume, systolic, diastolic }: Omit<Props, 'focus'> & { focus: Focus }) {
+function AnimatedOrgans({
+  focus,
+  heartRate,
+  respiratoryRate,
+  tidalVolume,
+  strokeVolume = 70,
+  systolic = 120,
+  diastolic = 80
+}: Omit<Props, 'focus'> & { focus: Focus }) {
   const heart = useRef<THREE.Group>(null)
   const leftLung = useRef<THREE.Mesh>(null)
   const rightLung = useRef<THREE.Mesh>(null)
